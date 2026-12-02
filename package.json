@@ -3,8 +3,11 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "concurrently -k -n API,WEB -c green,cyan \"npm run dev:server\" \"npm run dev:web\"",
+    "dev": "npm start",
+    "dev:web": "ng serve --proxy-config proxy.conf.json --host 0.0.0.0 --port 4200",
+    "dev:server": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-php.ps1",
+    "build": "ng build && node scripts/create-contact-config.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -17,6 +20,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "ngx-logger": "^5.0.12",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -24,6 +28,7 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "concurrently": "^10.0.7",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",

@@ -30,6 +30,8 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
+.env
+/public/api/contact-config.php
 /.angular/cache
 .sass-cache/
 /connect.lock

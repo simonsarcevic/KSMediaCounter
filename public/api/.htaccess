@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(contact-config\.php|.*\.example)$">
+  Require all denied
+</FilesMatch>

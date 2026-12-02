@@ -1,0 +1,10 @@
+<?php
+
+// Diese Datei auf dem Webserver in contact-config.php umbenennen
+// und die drei Platzhalter ersetzen. contact-config.php wird von Git ignoriert
+// und durch die .htaccess vor direktem Zugriff geschützt.
+return [
+    'RESEND_API_KEY' => '',
+    'RESEND_FROM' => 'KS Media Consulting <noreply@ksmediaconsulting.de>',
+    'CONTACT_TO' => 'luca.kruse@ksmediaconsulting.de',
+];

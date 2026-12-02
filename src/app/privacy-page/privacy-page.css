@@ -1,0 +1,39 @@
+:host { display: block; }
+.privacy-page { min-height: calc(100dvh - 96px); padding: clamp(72px, 9vw, 128px) max(24px, calc((100vw - 940px) / 2)) clamp(88px, 11vw, 144px); }
+.privacy-shell { width: 100%; }
+.privacy-back { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 56px; color: #5f6b5c; font-size: .86rem; font-weight: 600; text-decoration: none; }
+.privacy-back span { font-size: 1.15rem; transition: transform .3s ease; }
+.privacy-back:hover span { transform: translateX(-4px); }
+.eyebrow { margin: 0 0 30px; display: flex; align-items: center; gap: 14px; color: #5f6b5c; font-family: 'Josefin Sans', sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+.eyebrow span { width: 40px; height: 2px; background: currentColor; }
+h1, h2 { margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; line-height: 1.08; letter-spacing: -.035em; }
+h1 { max-width: 760px; font-size: clamp(2.9rem, 7vw, 5.7rem); }
+.privacy-lead { max-width: 720px; margin: 34px 0 56px; color: #5a5853; font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.75; }
+section { padding: 38px 0; border-top: 1px solid #e3dfd3; }
+section h2 { margin: 0 0 20px; font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.02em; }
+section p, address { max-width: 820px; margin: 0 0 16px; color: #5a5853; font-size: 1rem; font-style: normal; line-height: 1.8; }
+section p:last-child { margin-bottom: 0; }
+a { color: #4f6250; text-underline-offset: 4px; }
+code { padding: .14em .38em; border-radius: 3px; background: #e9e4d9; color: #3e493d; font-size: .9em; }
+mark { padding: 0 .25em; background: #fff0bf; color: #5a4a1f; }
+.legal-todo { margin: 0 0 54px; padding: 24px 26px; border: 1px solid #c9a952; border-left-width: 4px; border-radius: 3px; background: #fff9e8; color: #5a4a1f; }
+.legal-todo strong { font-family: 'Josefin Sans', sans-serif; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.legal-todo p { margin: 9px 0 0; line-height: 1.65; }
+.privacy-updated { margin: 42px 0 0; color: #77736b; font-size: .82rem; }
+
+:host-context(.dark) section { border-color: #444941; }
+:host-context(.dark) .privacy-lead,
+:host-context(.dark) section p,
+:host-context(.dark) address,
+:host-context(.dark) .privacy-updated { color: #d4d1ca; }
+:host-context(.dark) a { color: #b7c8b3; }
+:host-context(.dark) code { background: #353a34; color: #dce5d9; }
+:host-context(.dark) mark { background: #5a4d28; color: #fff4cf; }
+:host-context(.dark) .legal-todo { border-color: #9c8240; background: #393522; color: #fff0bd; }
+
+@media (max-width: 650px) {
+  .privacy-page { min-height: calc(100dvh - 78px); padding-top: 52px; }
+  .privacy-back { margin-bottom: 40px; }
+  .privacy-lead { margin-bottom: 42px; }
+  .legal-todo { padding: 20px; }
+}
