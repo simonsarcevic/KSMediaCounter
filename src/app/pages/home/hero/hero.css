@@ -1,0 +1,115 @@
+:host {
+  display: block;
+}
+
+/* Nur der Countdown, mittig im sichtbaren Bereich. */
+.hero {
+  min-height: calc(100svh - var(--header-height));
+  padding: 64px clamp(24px, 8vw, 128px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+app-countdown {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* „Mehr entdecken“ mit nach unten pulsierenden Pfeilen (>>>> um 90° gedreht).
+   Feste Größe: der Text ist so breit wie die Zeile „bis zum … Januar 2027“ darüber. */
+.scroll-hint {
+  --chevron-size: 14px;
+  position: absolute;
+  bottom: clamp(28px, 4vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 0.81rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.scroll-hint:hover,
+.scroll-hint:focus-visible {
+  color: var(--accent-text);
+}
+
+.chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: chevron-bob 1.8s ease-in-out infinite;
+}
+
+.chevrons i {
+  width: var(--chevron-size);
+  height: var(--chevron-size);
+  margin-top: calc(var(--chevron-size) * -0.45);
+  border-right: 2px solid var(--accent-text);
+  border-bottom: 2px solid var(--accent-text);
+  transform: rotate(45deg);
+  opacity: 0.2;
+  animation: chevron-pulse 1.8s ease-in-out infinite;
+}
+
+.chevrons i:first-child {
+  margin-top: 0;
+}
+
+.chevrons i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.chevrons i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.chevrons i:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+@keyframes chevron-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes chevron-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevrons {
+    animation: none;
+  }
+
+  .chevrons i {
+    opacity: 0.8;
+    animation: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: calc(100svh - 78px);
+  }
+}

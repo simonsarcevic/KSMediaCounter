@@ -1,0 +1,46 @@
+/*
+ * Design-Tokens. Farben und Abstände werden hier einmal definiert,
+ * alle Komponenten verwenden nur noch var(--…).
+ */
+:root {
+  color-scheme: light;
+
+  --font-body: 'Figtree', Arial, sans-serif;
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
+  --font-label: 'Josefin Sans', sans-serif;
+
+  --header-height: 96px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Flächen */
+  --bg: #f6f1e7;
+  --surface: #ffffff;
+  --header-bg: rgba(246, 241, 231, 0.94);
+  --contact-bg: #5f6b5c;
+
+  /* Text */
+  --text: #2e2d2a;
+  --text-muted: #5a5853;
+  --text-faint: #77736b;
+  --accent-text: #5f6b5c;
+  --accent-soft: #8e9a8b;
+  --contact-text: #f6f1e7;
+  --contact-muted: #dcdfd8;
+  --contact-em: #d4d1ca;
+  --link: #4f6250;
+
+  /* Linien */
+  --line: #e3dfd3;
+
+  /* Buttons */
+  --button-bg: #5f6b5c;
+  --button-fg: #f6f1e7;
+  --button-hover-bg: #2e2d2a;
+  --button-hover-fg: #f6f1e7;
+
+  /* Navigation-CTA */
+  --cta-fg: #5f6b5c;
+  --cta-border: #5f6b5c;
+  --cta-hover-bg: #5f6b5c;
+  --cta-hover-fg: #f6f1e7;
+}

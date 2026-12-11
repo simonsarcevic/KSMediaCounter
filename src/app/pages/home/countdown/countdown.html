@@ -1,0 +1,21 @@
+<div aria-label="Countdown bis zum Start" aria-live="polite">
+  <p class="countdown-label">Noch</p>
+  <div class="countdown">
+    <div class="time-unit">
+      <strong>{{ pad(remaining().days) }}</strong><span>Tage</span>
+    </div>
+    <div class="separator" aria-hidden="true">:</div>
+    <div class="time-unit">
+      <strong>{{ pad(remaining().hours) }}</strong><span>Stunden</span>
+    </div>
+    <div class="separator" aria-hidden="true">:</div>
+    <div class="time-unit">
+      <strong>{{ pad(remaining().minutes) }}</strong><span>Minuten</span>
+    </div>
+    <div class="separator" aria-hidden="true">:</div>
+    <div class="time-unit">
+      <strong #seconds>{{ pad(remaining().seconds) }}</strong><span>Sekunden</span>
+    </div>
+  </div>
+  <p class="launch-date">bis zum {{ site.launchDateLabel }}</p>
+</div>
