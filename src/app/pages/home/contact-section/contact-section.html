@@ -1,0 +1,113 @@
+<section class="contact" id="kontakt" aria-labelledby="contact-title">
+  <div class="contact-intro" appReveal>
+    <h2 id="contact-title">Neugierig?<br /><em>Lass uns sprechen.</em></h2>
+    <p class="contact-text">
+      Wer bist du, was machst du und wo willst du sichtbarer werden? Wir melden uns persönlich und
+      besprechen, wie wir dich bestmöglich unterstützen können.
+    </p>
+  </div>
+
+  <form class="reveal-delay-1" appReveal [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-row">
+      <label>
+        <span>Name *</span>
+        <input
+          type="text"
+          formControlName="name"
+          autocomplete="name"
+          placeholder="Dein Name"
+          [attr.aria-invalid]="showError('name')"
+          aria-describedby="name-error"
+        />
+        @if (showError('name')) {
+          <small class="field-error" id="name-error">Bitte gib deinen Namen ein.</small>
+        }
+      </label>
+      <label>
+        <span>E-Mail *</span>
+        <input
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          placeholder="name@unternehmen.de"
+          [attr.aria-invalid]="showError('email')"
+          aria-describedby="email-error"
+        />
+        @if (showError('email')) {
+          <small class="field-error" id="email-error"
+            >Bitte gib eine gültige E-Mail-Adresse ein.</small
+          >
+        }
+      </label>
+    </div>
+
+    <label>
+      <span>Unternehmen <small>(optional)</small></span>
+      <input
+        type="text"
+        formControlName="company"
+        autocomplete="organization"
+        placeholder="Dein Unternehmen"
+      />
+    </label>
+
+    <label>
+      <span>Worum geht es? *</span>
+      <textarea
+        formControlName="message"
+        rows="5"
+        placeholder="Erzähl uns ein wenig von deinem Vorhaben …"
+        [attr.aria-invalid]="showError('message')"
+        aria-describedby="message-error"
+      ></textarea>
+      @if (showError('message')) {
+        <small class="field-error" id="message-error">
+          Bitte beschreibe dein Vorhaben mit mindestens 10 Zeichen.
+        </small>
+      }
+    </label>
+
+    <label class="honeypot" aria-hidden="true">
+      Website<input type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+    </label>
+
+    <label class="check-row">
+      <input type="checkbox" formControlName="discount" />
+      <span>Ich möchte mir den 20-%-Preisnachlass vormerken lassen.</span>
+    </label>
+
+    <label class="check-row">
+      <input
+        type="checkbox"
+        formControlName="privacy"
+        [attr.aria-invalid]="showError('privacy')"
+        aria-describedby="privacy-error"
+      />
+      <span>
+        Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gemäß der
+        <a routerLink="/datenschutz" target="_blank">Datenschutzerklärung</a> verwendet werden. *
+      </span>
+    </label>
+    @if (showError('privacy')) {
+      <small class="field-error checkbox-error" id="privacy-error">
+        Bitte bestätige die Datenschutzhinweise.
+      </small>
+    }
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Wird gesendet …' : 'Nachricht senden' }}
+      </button>
+      <div class="status-wrap">
+        @if (state() === 'success') {
+          <span class="success-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5 10 17l8.5-9" /></svg>
+          </span>
+        }
+        <p class="form-status" [class.error]="state() === 'error'" role="status" aria-live="polite">
+          {{ message() }}
+        </p>
+      </div>
+    </div>
+  </form>
+</section>

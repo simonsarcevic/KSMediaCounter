@@ -1,0 +1,54 @@
+<section class="about" id="aktion" aria-labelledby="about-title">
+  <div appReveal>
+    <h2 id="about-title">
+      Wir machen Personen zu Marken und <em>Marken persönlich,</em> damit der Mensch im Vordergrund
+      steht.
+    </h2>
+    <div class="about-text">
+      <p>
+        Ich komme aus der Versicherungsbranche und weiß: Wo viel beraten wird, fehlt oft die Zeit
+        für Social Media. Und reine Fachinfos interessieren in der Freizeit kaum jemanden, der
+        Mensch dahinter schon.
+      </p>
+      <p>
+        Denn beraten lässt man sich von Menschen, denen man vertraut. Deshalb stelle ich dich in den
+        Mittelpunkt: deine Persönlichkeit, untermauert von deinem Fachwissen. Gerade in Zeiten von
+        KI ist das nicht austauschbar.
+      </p>
+      <p>
+        Schnelle Wunder nach zwei Videos verspreche ich dir nicht. Vertrauen wächst mit der Zeit,
+        und dabei begleite ich dich: ehrlich, persönlich und mit Inhalten, die wirklich zu dir
+        passen.
+      </p>
+      <p class="about-signature">
+        <strong>Luca Kruse</strong>
+        <span>Geschäftsführer, KS Media Consulting</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="angebot" aria-label="Vorab-Angebot">
+  <div class="offer-inner">
+    <div class="discount-mark" appReveal [attr.aria-label]="discount + ' Prozent Preisnachlass'">
+      <strong>{{ discount }}</strong>
+      <div><span>%</span><small>Preisnachlass</small></div>
+    </div>
+
+    <div class="offer-copy">
+      <p class="offer-text" appReveal>
+        Wer sich vor dem offiziellen Start meldet, sichert sich
+        <strong>{{ discount }} %</strong> auf die erste Zusammenarbeit. Selbstverständlich
+        unverbindlich: Wir melden uns, sobald es losgeht, und besprechen in Ruhe, ob es passt.
+      </p>
+
+      <ul class="benefits" appReveal>
+        @for (benefit of benefits; track benefit) {
+          <li>{{ benefit }}</li>
+        }
+      </ul>
+
+      <a class="primary-button" appReveal routerLink="/" fragment="kontakt">Platz vormerken</a>
+    </div>
+  </div>
+</section>

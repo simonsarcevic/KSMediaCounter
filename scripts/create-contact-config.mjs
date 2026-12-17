@@ -5,7 +5,14 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const envPath = resolve(projectRoot, '.env');
-const outputPath = resolve(projectRoot, 'dist', 'CountDownSeite', 'browser', 'api', 'contact-config.php');
+const outputPath = resolve(
+  projectRoot,
+  'dist',
+  'ks-media-consulting',
+  'browser',
+  'api',
+  'contact-config.php',
+);
 const requiredKeys = ['RESEND_API_KEY', 'RESEND_FROM', 'CONTACT_TO'];
 
 if (!existsSync(envPath)) {
@@ -21,7 +28,11 @@ for (const rawLine of (await readFile(envPath, 'utf8')).split(/\r?\n/)) {
   const key = line.slice(0, separator).trim();
   if (!requiredKeys.includes(key)) continue;
   let value = line.slice(separator + 1).trim();
-  if (value.length >= 2 && ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'")))) {
+  if (
+    value.length >= 2 &&
+    ((value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'")))
+  ) {
     value = value.slice(1, -1);
   }
   values[key] = value;

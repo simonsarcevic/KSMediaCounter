@@ -1,71 +1,78 @@
-# KS Media Consulting – Countdown
+# KS Media Consulting – Countdown-Seite
 
-Responsive Angular-Landingpage mit einem PHP-Kontaktformular. Das Formular wird serverseitig validiert und versendet Anfragen über die Resend-API.
+Angular-Landingpage mit Countdown, Vorab-Angebot, Kontaktformular sowie Impressum und Datenschutz.
+Das Kontaktformular versendet Anfragen über die [Resend](https://resend.com)-API.
 
-## Voraussetzungen
+## Schnellstart (WebStorm / Terminal)
 
-- Node.js und npm für Entwicklung und Build
-- PHP 8.1 oder neuer mit aktivierter cURL-Erweiterung für das Kontaktformular
-- Verifizierte Absenderdomain bei Resend
-
-## Lokale Einrichtung
-
-1. Abhängigkeiten installieren:
+Voraussetzung: Node.js ≥ 22.12 (kein PHP nötig).
 
 ```bash
 npm install
-```
-
-2. Entweder die vorhandene `.env` mit `RESEND_API_KEY`, `RESEND_FROM` und `CONTACT_TO` weiterverwenden oder `public/api/contact-config.php.example` nach `public/api/contact-config.php` kopieren und dort die Werte eintragen. Die Absenderdomain von `RESEND_FROM` muss bei Resend verifiziert sein.
-3. Anwendung starten:
-
-```bash
 npm start
 ```
 
-Die Website läuft anschließend unter `http://localhost:4200`. Der Angular-Entwicklungsserver leitet `/api/contact` an den lokalen PHP-Server auf Port 3000 weiter.
+→ Seite unter <http://localhost:4200>. In WebStorm stattdessen oben rechts die Run-Konfiguration
+**„Start (Seite + Kontakt-API)"** wählen und auf ▶ klicken.
 
-Für die lokale Entwicklung liest PHP zuerst die bestehende `.env`. Eine vorhandene `contact-config.php` überschreibt diese Werte. Beide Dateien werden von Git ignoriert; Zugangsdaten dürfen nicht in `contact-config.php.example` eingetragen werden.
+Kontaktformular lokal: ohne `.env` läuft es im **Testmodus** – die Nachricht erscheint nur im Terminal
+(Tab „API"), es wird nichts versendet. Für echten Versand `.env.example` nach `.env` kopieren und
+`RESEND_API_KEY` eintragen (die Absender-Domain muss bei Resend verifiziert sein).
 
-## Produktionsbuild
+## Befehle
 
-```bash
-npm run build
-```
+| Befehl           | Wirkung                                                    |
+| ---------------- | ---------------------------------------------------------- |
+| `npm start`      | Webseite (Port 4200) + lokale Kontakt-API (Port 3000)      |
+| `npm run web`    | nur die Webseite                                           |
+| `npm run api`    | nur die lokale Kontakt-API                                 |
+| `npm test`       | Unit-Tests (Vitest)                                        |
+| `npm run build`  | Produktions-Build nach `dist/ks-media-consulting/browser/` |
+| `npm run format` | Code mit Prettier formatieren                              |
 
-Der fertige Upload-Ordner ist:
+## Projektstruktur
 
 ```text
-dist/CountDownSeite/browser/
+src/
+  index.html              Meta-Tags, SEO-Fallback-Inhalt
+  styles.css              importiert src/styles/*
+  styles/
+    tokens.css            Farben, Schriften (CSS-Variablen)  ← Design hier ändern
+    base.css, reveal.css, legal.css, fonts.css
+  app/
+    site.config.ts        Startdatum, Seitentitel, Rabatt, Jahr        ← Inhalte hier ändern
+    app.routes.ts         /, /datenschutz, /impressum
+    core/                 Services: Kontakt-API, Countdown-Rechnung, Seitentitel
+    layout/               Header, Footer
+    shared/               Logo, Einblend-Animation (appReveal)
+    pages/
+      home/               hero/, countdown/, offer/, contact-section/
+      privacy/, imprint/  rechtliche Seiten (nur HTML)
+public/                   Logos, Favicon, robots.txt, sitemap.xml, .htaccess, api/contact.php
+server/dev-api.mjs        lokale Kontakt-API für die Entwicklung (Node)
+scripts/                  Build-Hilfsskript für die Kontakt-Konfiguration
 ```
 
-Wenn im Projektstamm eine vollständige `.env` vorhanden ist, erzeugt der Build automatisch die geschützte Datei `api/contact-config.php` im Upload-Ordner. Die Zugangsdaten werden dabei nicht im JavaScript-Bundle veröffentlicht.
+Typische Änderungen:
 
-## Veröffentlichung bei IONOS
+- **Countdown-Ziel / Rabatt / Jahr:** `src/app/site.config.ts`
+- **Empfänger des Kontaktformulars:** `CONTACT_TO` in `.env` bzw. `api/contact-config.php`
+- **Farben:** `src/styles/tokens.css`
+- **Texte „Über uns“ und Angebot:** `src/app/pages/home/offer/offer.html` (Stichpunkte in `offer.ts`)
+- **Impressum / Datenschutz:** `src/app/pages/imprint/imprint.html`, `…/privacy/privacy.html`
 
-1. Produktionsbuild erstellen.
-2. Prüfen, dass `api/contact-config.php` und `api/.htaccess` im Build-Ordner vorhanden sind. Den Inhalt der Konfigurationsdatei nicht veröffentlichen oder weitergeben.
-3. Den **Inhalt** von `dist/CountDownSeite/browser/` per SFTP/FTPS in das mit der Domain verbundene Webverzeichnis hochladen.
-4. Darauf achten, dass auch die beiden `.htaccess`-Dateien übertragen werden.
-5. Die Website und das Kontaktformular über die öffentliche HTTPS-Domain testen.
+## Veröffentlichung (IONOS)
 
-Die `.htaccess` im Hauptverzeichnis aktiviert den Angular-Fallback und Sicherheitsheader. Die Datei in `api/` verhindert direkten Zugriff auf die Konfiguration. Der PHP-Endpunkt begrenzt Anfragen pro IP, validiert alle Pflichtfelder und enthält ein unsichtbares Honeypot-Feld gegen einfache Bots.
+1. `.env` mit `RESEND_API_KEY`, `RESEND_FROM`, `CONTACT_TO` anlegen (oder nach dem Build auf dem Server
+   `api/contact-config.php` aus `contact-config.php.example` erstellen).
+2. `npm run build` – schreibt bei vorhandener `.env` automatisch die geschützte `api/contact-config.php` in den Build.
+3. Den **Inhalt** von `dist/ks-media-consulting/browser/` (inkl. `.htaccess` und `api/`) auf den Webspace hochladen.
 
-## Entwicklung
+Produktiv verarbeitet `api/contact.php` (PHP 8.1+ mit cURL) das Formular; lokal übernimmt das `server/dev-api.mjs`.
+Beide verwenden dieselbe Validierung und dieselben Antworten.
 
-Frontend und PHP-Server können auch getrennt gestartet werden:
+## Hinweise
 
-```bash
-npm run dev:server
-npm run dev:web
-```
-
-`npm start` und `npm run dev` starten dagegen immer beide Dienste gemeinsam. Ein allein laufender Angular-Server kann das Kontaktformular nicht verarbeiten und antwortet am API-Pfad mit `502 Bad Gateway`.
-
-## Suchmaschinenoptimierung
-
-Die Hauptadresse ist `https://ksmediaconsulting.de/`. Canonical-URL, Open-Graph-Metadaten und strukturierte Daten stehen in `src/index.html`. `public/robots.txt` und `public/sitemap.xml` werden beim Build mit ausgeliefert. Bei einem Domainwechsel diese drei Dateien gemeinsam aktualisieren.
-
-## Countdown-Zieldatum
-
-Das Zieldatum steht in `src/app/app.ts` in `targetDate`. Aktuell ist der 1. Januar 2027 um 00:00 Uhr (Europe/Berlin) eingestellt.
+- Schriften (Figtree, Josefin Sans, Libre Caslon Text) werden lokal aus `@fontsource/*` ausgeliefert –
+  es gibt keinen Abruf bei Google Fonts mehr.
+- `.env` und `public/api/contact-config.php` stehen in `.gitignore`; Zugangsdaten gehören nie ins Repository.

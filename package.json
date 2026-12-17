@@ -1,18 +1,20 @@
 {
-  "name": "count-down-seite",
-  "version": "0.0.0",
+  "name": "ks-media-consulting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Countdown-Landingpage von KS Media Consulting (Angular + Kontaktformular)",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "ng": "ng",
-    "start": "concurrently -k -n API,WEB -c green,cyan \"npm run dev:server\" \"npm run dev:web\"",
-    "dev": "npm start",
-    "dev:web": "ng serve --proxy-config proxy.conf.json --host 0.0.0.0 --port 4200",
-    "dev:server": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-php.ps1",
+    "start": "concurrently -k -n API,WEB -c green,cyan \"npm:api\" \"npm:web\"",
+    "web": "ng serve --proxy-config proxy.conf.json --host 0.0.0.0 --port 4200",
+    "api": "node server/dev-api.mjs",
     "build": "ng build && node scripts/create-contact-config.mjs",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "format": "prettier --write \"src/**/*.{ts,html,css}\" \"server/**/*.mjs\" \"scripts/**/*.mjs\""
   },
-  "private": true,
-  "packageManager": "npm@11.4.2",
   "dependencies": {
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
@@ -20,7 +22,9 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "ngx-logger": "^5.0.12",
+    "@fontsource/figtree": "^5.2.0",
+    "@fontsource/josefin-sans": "^5.2.0",
+    "@fontsource/libre-caslon-text": "^5.2.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
