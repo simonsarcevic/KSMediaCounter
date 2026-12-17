@@ -15,7 +15,7 @@ export class Offer {
 
   protected readonly benefits = [
     'Persönlicher Ansprechpartner von Anfang an',
-    '30 % auf das erste Projekt',
+    '20 % auf das erste Projekt',
     'Keine Verpflichtung, kein Newsletter-Dauerfeuer',
   ];
 }

@@ -119,7 +119,7 @@ async function handleContact(req, res) {
   const subject = `Neue Vorab-Anfrage von ${name.replace(/[\r\n]+/g, ' ')}`;
   const text =
     `Name: ${name}\nE-Mail: ${email}\nUnternehmen: ${company || '–'}\n` +
-    `30-%-Aktion: ${discount ? 'Ja' : 'Nein'}\n\nNachricht:\n${message}`;
+    `20-%-Aktion: ${discount ? 'Ja' : 'Nein'}\n\nNachricht:\n${message}`;
 
   const config = loadConfig();
   if (!config.RESEND_API_KEY || !config.RESEND_FROM || !config.CONTACT_TO) {

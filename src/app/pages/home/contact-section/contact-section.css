@@ -49,7 +49,7 @@ label > span {
   font-weight: 600;
 }
 
-label small {
+label small:not(.field-error) {
   color: var(--contact-em);
   font-weight: 400;
 }
@@ -85,7 +85,8 @@ textarea:focus {
 
 input.ng-invalid.ng-touched,
 textarea.ng-invalid.ng-touched {
-  border-color: #ffe0dc;
+  border-color: #ff9a8c;
+  box-shadow: 0 1px 0 #ff9a8c;
 }
 
 textarea {
@@ -174,7 +175,8 @@ button:disabled {
 
 .form-status.error,
 .field-error {
-  color: #ffe0dc;
+  color: #ffb3a8;
+  font-weight: 600;
 }
 
 .field-error {

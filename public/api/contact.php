@@ -158,7 +158,7 @@ $payload = [
     'reply_to' => $email,
     'subject' => 'Neue Vorab-Anfrage von ' . $subjectName,
     'text' => "Name: {$name}\nE-Mail: {$email}\nUnternehmen: " . ($company !== '' ? $company : '–')
-        . "\n30-%-Aktion: " . ($discount ? 'Ja' : 'Nein') . "\n\nNachricht:\n{$message}",
+        . "\n20-%-Aktion: " . ($discount ? 'Ja' : 'Nein') . "\n\nNachricht:\n{$message}",
 ];
 
 $curl = curl_init('https://api.resend.com/emails');
